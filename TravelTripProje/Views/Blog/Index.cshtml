@@ -1,0 +1,82 @@
+﻿@model TravelTripProje.Models.Siniflar.BlogYorum
+
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_TestLayout.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title</title>
+
+    <link href="/web3/css/bootstrap.css" rel="stylesheet" />
+    <link href="/web3/css/style.css" rel="stylesheet" />
+
+    <link href="https://fonts.googleapis.com/css?family=Oswald:100,400,300,700" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900" rel="stylesheet" />
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <script src="/web3/js/move-top.js"></script>
+    <script src="/web3/js/easing.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $(".scroll").click(function (event) {
+                event.preventDefault();
+                $('html,body').animate({ scrollTop: $(this.hash).offset().top }, 900);
+            });
+        });
+    </script>
+</head>
+
+<body>
+    <div class="single">
+        <div class="container">
+            <div class="row">
+
+                <!-- Ana içerik -->
+                <div class="col-md-8 single-main">
+                    @foreach (var x in Model.Deger1)
+                    {
+                        <div class="single-grid">
+                            <br />
+                            <img src="@x.BlokImage" style="width:680px;height:380px;" class="img-responsive" alt="@x.Baslik" />
+                            <br />
+                            <h3><a href="/Blog/BlogDetay/@x.ID">@x.Baslik</a></h3>
+                            <p>@x.Aciklama.Substring(0,120)</p>
+                        </div>
+                    }
+                </div>
+
+                <!-- Yan içerik (Side Content) -->
+                <div class="col-md-4 side-content">
+                    <div class="recent">
+                        <h3> Son Bloglar </h3>
+                        @foreach (var y in Model.Deger3)
+                        {
+                        <ul>
+                            <li><a href="/Blog/BlogDetay/@y.ID">@y.Baslik</a></li>
+                            
+                        </ul>
+                        }
+                    </div>
+
+                    <div class="comments">
+                        <h3>RECENT COMMENTS</h3>
+                        <ul>
+                            <li><a href="#">Amada Doe</a> on <a href="#">Hello World!</a></li>
+                            <li><a href="#">Peter Doe</a> on <a href="#">Photography</a></li>
+                            <li><a href="#">Steve Roberts</a> on <a href="#">HTML5/CSS3</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div> <!-- /row -->
+        </div> <!-- /container -->
+    </div> <!-- /single -->
+</body>
+</html>

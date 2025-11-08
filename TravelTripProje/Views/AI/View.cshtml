@@ -1,0 +1,24 @@
+﻿
+@{
+    Layout = null;
+}
+
+@{
+    ViewBag.Title = "AI Asistan";
+}
+
+<h2>AI Destekli Sağlık Asistanı</h2>
+
+<form method="post" action="@Url.Action("Ask", "AI")">
+    <label for="question">Sorunuzu yazın:</label><br />
+    <textarea name="question" rows="4" cols="50" placeholder="Sağlıkla ilgili sorunuzu yazın..."></textarea><br /><br />
+    <button type="submit">Sor</button>
+</form>
+
+@if (ViewBag.Answer != null)
+{
+    <h3>Cevap:</h3>
+    <div style="padding:10px; border:1px solid #ccc; background-color:#f9f9f9;">
+        @ViewBag.Answer
+    </div>
+}
